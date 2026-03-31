@@ -26,8 +26,8 @@ importers:
         specifier: 3.2.0
         version: 3.2.0(@cucumber/messages@32.2.0)
       '@module-federation/runtime':
-        specifier: 2.3.0
-        version: 2.3.0(node-fetch@3.3.2)
+        specifier: 2.3.1
+        version: 2.3.1(node-fetch@3.3.2)
       '@module-federation/vite':
         specifier: 1.13.6
         version: 1.13.6(node-fetch@3.3.2)(rollup@4.60.0)(typescript@5.9.3)(vite@8.0.3(@types/node@25.5.0)(esbuild@0.27.2)(jiti@2.6.1)(sass@1.98.0)(yaml@2.8.3))(vue-tsc@3.2.6(typescript@5.9.3))
@@ -1921,17 +1921,34 @@ packages:
   '@module-federation/error-codes@2.3.0':
     resolution: {integrity: sha512-O8jXi0Wv/dFc7BkJkFC0SlW8dT0OjOWvBHakVaOAKVlAKNuQBXfZzLe48bIYAvMhPe0lFppyWoN/SyuIfVBvkg==}
 
+  '@module-federation/error-codes@2.3.1':
+    resolution: {integrity: sha512-s3IjT2OYrSBNNmxdTmmrWBpsFfeNszdL6BSqjXLHb1CgXWUYLNXpb05IopnzMhRLcur6MTGuKR0ZSjJbmvQBbg==}
+
   '@module-federation/managers@2.3.0':
     resolution: {integrity: sha512-LDPzSJV4RvGDABkhwwNYUVWakbfHDySHDoEJIlc6KhvdwUlivtn90Ay7uNIdz9FhhGeb338io87IctfxquSqWQ==}
 
   '@module-federation/runtime-core@2.3.0':
     resolution: {integrity: sha512-OvBNIAGM7Xj0dUOBG5jx7zuZaRLDHb5Wcb7pstwqJo5WYqj7gzA9X+QmI+jsQ9jY74Nlfx9vrvW6LlHukIRH/A==}
 
+  '@module-federation/runtime-core@2.3.1':
+    resolution: {integrity: sha512-E0WgaCn32AWzD0n6SCH7VQ+kxk46XyX432PQWARgyQzCX/wyLkaT+We3A18RVNUevRT85YHLrrVIhMKJJVHgjA==}
+
   '@module-federation/runtime@2.3.0':
     resolution: {integrity: sha512-9vv0Ah8Tg3E5mBlj29n1boN0bPKbqhw7QBWZCDm2Mou0uXb8x/ycgFR1EPq937LCScBUl0LiFp53KSjeyT75aQ==}
 
+  '@module-federation/runtime@2.3.1':
+    resolution: {integrity: sha512-NiKelHKzOf1Vz8oqcxC/XRUAW224O6lKj9xD0cfp5Bp343iu6s58RlLvX1ypF+UpCl3jA4JM8npGax/3jjyifw==}
+
   '@module-federation/sdk@2.3.0':
     resolution: {integrity: sha512-xj90q4eILkFA1J30wVQYEIWAEh39tfLbCIw1dz3QXUL2TtD/h19H1rZlRkrtAyUxV6xKjp17EMkyGSHzstf1OA==}
+    peerDependencies:
+      node-fetch: ^3.3.2
+    peerDependenciesMeta:
+      node-fetch:
+        optional: true
+
+  '@module-federation/sdk@2.3.1':
+    resolution: {integrity: sha512-lgWxFZyLRKDXWRGlV6ROjFJ6MRaJTxs0bBnS6hS9ONfr/0TkeW4JzDbsfzrB8g4p6IgSKB+wQ9XfibJCGBI5OQ==}
     peerDependencies:
       node-fetch: ^3.3.2
     peerDependenciesMeta:
@@ -6949,6 +6966,8 @@ snapshots:
 
   '@module-federation/error-codes@2.3.0': {}
 
+  '@module-federation/error-codes@2.3.1': {}
+
   '@module-federation/managers@2.3.0(node-fetch@3.3.2)':
     dependencies:
       '@module-federation/sdk': 2.3.0(node-fetch@3.3.2)
@@ -6964,6 +6983,13 @@ snapshots:
     transitivePeerDependencies:
       - node-fetch
 
+  '@module-federation/runtime-core@2.3.1(node-fetch@3.3.2)':
+    dependencies:
+      '@module-federation/error-codes': 2.3.1
+      '@module-federation/sdk': 2.3.1(node-fetch@3.3.2)
+    transitivePeerDependencies:
+      - node-fetch
+
   '@module-federation/runtime@2.3.0(node-fetch@3.3.2)':
     dependencies:
       '@module-federation/error-codes': 2.3.0
@@ -6972,7 +6998,19 @@ snapshots:
     transitivePeerDependencies:
       - node-fetch
 
+  '@module-federation/runtime@2.3.1(node-fetch@3.3.2)':
+    dependencies:
+      '@module-federation/error-codes': 2.3.1
+      '@module-federation/runtime-core': 2.3.1(node-fetch@3.3.2)
+      '@module-federation/sdk': 2.3.1(node-fetch@3.3.2)
+    transitivePeerDependencies:
+      - node-fetch
+
   '@module-federation/sdk@2.3.0(node-fetch@3.3.2)':
+    optionalDependencies:
+      node-fetch: 3.3.2
+
+  '@module-federation/sdk@2.3.1(node-fetch@3.3.2)':
     optionalDependencies:
       node-fetch: 3.3.2
 
